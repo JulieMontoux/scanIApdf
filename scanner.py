@@ -25,7 +25,7 @@ from datetime import datetime
 # Config
 # ---------------------------------------------------------------------------
 OLLAMA_URL     = "http://localhost:11434/api/generate"
-CHUNK_WORDS    = 500
+CHUNK_WORDS    = 350
 MAX_CHUNKS     = 50
 PROMPT_CHARS   = 2800
 LLM_TIMEOUT    = 240
@@ -33,7 +33,7 @@ PARALLEL_CHUNKS = 2          # outer parallelism; each chunk calls all ensemble 
 HUMANIZE_THRESHOLD = 60      # score >= this gets a humanize button
 
 # Detection: ALL installed models from this list are used (scores averaged = ensemble)
-DETECT_ENSEMBLE = ["qwen2.5:14b"]  # single model — ensemble trop lourd sur CPU
+DETECT_ENSEMBLE = ["qwen2.5:7b", "qwen2.5:14b"]  # 7b priorité CPU — rapide + decent quality
 
 # Humanization: single best available model
 HUMANIZE_PRIORITY = ["qwen2.5:14b", "gemma3:12b", "phi4", "qwen2.5:7b",
@@ -229,7 +229,7 @@ def _detect_one(text: str, model: str) -> dict | None:
         resp = requests.post(
             OLLAMA_URL,
             json={"model": model, "prompt": prompt, "stream": False,
-                  "options": {"temperature": 0.05, "num_predict": 300}},
+                  "options": {"temperature": 0.05, "num_predict": 200}},
             timeout=LLM_TIMEOUT,
         )
         resp.raise_for_status()
