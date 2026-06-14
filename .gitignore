@@ -86,3 +86,8 @@ typings/
 
 # DynamoDB Local files
 .dynamodb/
+
+# Python
+__pycache__/
+*.pyc
+*.rapport.html
