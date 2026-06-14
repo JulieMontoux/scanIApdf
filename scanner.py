@@ -33,8 +33,7 @@ PARALLEL_CHUNKS = 2          # outer parallelism; each chunk calls all ensemble 
 HUMANIZE_THRESHOLD = 60      # score >= this gets a humanize button
 
 # Detection: ALL installed models from this list are used (scores averaged = ensemble)
-DETECT_ENSEMBLE = ["qwen2.5:14b", "phi4", "gemma3:12b", "qwen2.5:7b",
-                   "llama3.3:70b", "qwen2.5:32b", "mistral-large", "deepseek-r1:32b"]
+DETECT_ENSEMBLE = ["qwen2.5:14b"]  # single model — ensemble trop lourd sur CPU
 
 # Humanization: single best available model
 HUMANIZE_PRIORITY = ["qwen2.5:14b", "gemma3:12b", "phi4", "qwen2.5:7b",
